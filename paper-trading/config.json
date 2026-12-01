@@ -1,0 +1,25 @@
+{
+  "paper_start": "2026-12-01",
+  "starting_cash_usd": 1000,
+  "fees": {
+    "taker_rate": 0.009,
+    "slippage_rate": 0.001,
+    "note": "Coinbase Intro tier taker fee (0.9%) as read from the account on 2026-12-01, plus 0.1% assumed slippage. Market orders assumed: conservative."
+  },
+  "decision_day": "Monday (uses prior day's daily close, UTC)",
+  "strategies": {
+    "HOLD_BTC": {
+      "description": "Benchmark. Put everything into BTC on day one and never touch it."
+    },
+    "DCA_REBAL": {
+      "description": "Deploy $50/week into 70% BTC / 30% ETH until cash runs out. Rebalance on the first Monday of each quarter if either asset drifts more than 5 points from target.",
+      "weekly_usd": 50,
+      "targets": {"BTC-USD": 0.7, "ETH-USD": 0.3},
+      "drift_band": 0.05
+    },
+    "TREND_200": {
+      "description": "Hold 100% BTC while BTC's daily close is above its 200-day simple moving average; otherwise hold 100% cash (USD). Checked weekly; trades only when the signal flips.",
+      "sma_days": 200
+    }
+  }
+}
